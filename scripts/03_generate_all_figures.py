@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
+import matplotlib.patches as mpatches
 from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -404,8 +405,202 @@ def generate_figures() -> None:
     plt.savefig(OUT_DIR / "Fig_CrossCorridor_Correlation_Scatter_FullPage.png", dpi=300, bbox_inches="tight")
     plt.close()
 
+    # ------------------------------------------------------------------
+    # FIGURE 1: Multimodal GeoAI & Streetscape Perception Workflow
+    # ------------------------------------------------------------------
+    fig, ax = plt.subplots(figsize=(12, 4.6), dpi=300)
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 4.6)
+    ax.axis("off")
+
+    boxes = [
+        (
+            0.3, 1.2, 2.45, 2.3, "#264653",
+            "1. Multimodal Data\nAcquisition",
+            "• 4 Jeddah Corridors\n• Field Photos & OSM 500 m\n• Figure-Ground Plans\n• Non-Prob. Survey (N = 120)",
+        ),
+        (
+            3.3, 1.2, 2.45, 2.3, "#2a9d8f",
+            "2. Deep Learning &\nMorphological Extraction",
+            "• SegFormer-B2 (ADE20K)\n• Pixel Ratios: VTI, GVI,\n  PWI, & Physical Barriers\n• Built-Up vs. Open Space %",
+        ),
+        (
+            6.3, 1.2, 2.45, 2.3, "#e9c46a",
+            "3. Psychometric &\nStatistical Analysis",
+            "• Python Exploratory & Effect-Size\n  Analysis (r, η², ε², Regression)\n• Normalized PPSQ Index\n• Stay & Route Shift %",
+        ),
+        (
+            9.3, 1.2, 2.45, 2.3, "#e76f51",
+            "4. Convergence &\nGap Modeling",
+            "• Composite OAFQ Index\n• Perception–Physical Gap\n  (PPGI = |PPSQ − OAFQ̃|)\n• Dirichlet & Exact SHAP",
+        ),
+    ]
+
+    for bx, by, bw_b, bh, col, title, body in boxes:
+        rect = mpatches.FancyBboxPatch(
+            (bx, by), bw_b, bh,
+            boxstyle="round,pad=0.1,rounding_size=0.15",
+            facecolor=col, edgecolor="#1d1d1d", linewidth=1.2, alpha=0.92,
+        )
+        ax.add_patch(rect)
+        txt_col = "white" if col != "#e9c46a" else "#1d1d1d"
+        ax.text(bx + bw_b / 2, by + bh - 0.32, title, ha="center", va="top", fontsize=9.5, fontweight="bold", color=txt_col)
+        ax.text(bx + 0.10, by + bh - 0.92, body, ha="left", va="top", fontsize=7.4, color=txt_col, linespacing=1.36)
+
+    for x_start in [2.8, 5.8, 8.8]:
+        ax.annotate(
+            "", xy=(x_start + 0.42, 2.35), xytext=(x_start, 2.35),
+            arrowprops=dict(arrowstyle="->", lw=2.2, color="#333333"),
+        )
+
+    ax.text(6.0, 4.15, "Multimodal GeoAI & Streetscape Perception Workflow", ha="center", va="center", fontsize=13, fontweight="bold")
+    ax.text(
+        6.0, 0.45,
+        "Diagnosing Spatial Alignment (Al-Balad, Palestine Promenade) vs. Impeded Vibrancy (Al-Tahlia, Al-Zahra'a)",
+        ha="center", va="center", fontsize=9.5, style="italic", color="#333333",
+    )
+    plt.savefig(OUT_DIR / "Figure_1.png", dpi=300, bbox_inches="tight")
+    plt.close()
+
+    # ------------------------------------------------------------------
+    # FIGURE 6: Granular Psychometric Evaluation (Effect Sizes η² Only) & Themes
+    # ------------------------------------------------------------------
+    df_items = pd.read_csv(OUT_DIR / "table_likert_items_effect_sizes.csv")
+    corridor_keys = ["Al-Balad", "Palestine Promenade", "Al-Tahlia Street", "Al-Zahra'a Street"]
+    ppsq_vals = {r["corridor"]: r["PPSQ_mean"] for _, r in df_desc.iterrows()}
+
+    fig = plt.figure(figsize=(12.2, 9.6), dpi=300)
+    gs6 = gridspec.GridSpec(2, 2, figure=fig, height_ratios=[1.05, 1.0], hspace=0.40, wspace=0.42)
+
+    # Panel (a): Perception Factor Importance Ratings (top full width)
+    ax6a = fig.add_subplot(gs6[0, :])
+    imp_rows = df_items[df_items["item_col"].isin(["imp_safety", "imp_accessibility", "imp_cleanliness", "imp_aesthetics"])].copy()
+    imp_order = ["imp_safety", "imp_accessibility", "imp_cleanliness", "imp_aesthetics"]
+    imp_rows["ord"] = imp_rows["item_col"].map({k: i for i, k in enumerate(imp_order)})
+    imp_rows = imp_rows.sort_values("ord")
+
+    x_a = np.arange(len(imp_rows))
+    w_a = 0.19
+    for j, corr in enumerate(corridor_keys):
+        means = imp_rows[f"{corr}_mean"].values
+        sds = imp_rows[f"{corr}_sd"].values
+        pos = x_a + (j - 1.5) * w_a
+        bars_a = ax6a.bar(
+            pos, means, width=w_a, color=GRAYS[j], edgecolor="black", linewidth=0.9,
+            hatch=HATCHES[j], yerr=sds, capsize=3, error_kw=dict(elinewidth=0.9, ecolor="black"),
+            label=f"{corr} (PPSQ = {ppsq_vals[corr]:.3f})",
+        )
+        for px, mv in zip(pos, means):
+            ax6a.text(px, mv + 0.08, f"{mv:.2f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold",
+                      bbox=dict(facecolor="white", edgecolor="none", pad=0.6, alpha=0.82))
+
+    ax6a.axhline(4.0, color="#666666", linestyle="--", linewidth=0.9)
+    ax6a.set_xticks(x_a)
+    short_imp_names = ["Safety", "Accessibility", "Cleanliness", "Aesthetics"]
+    ax6a.set_xticklabels(
+        [f"{nm}\n(η²={e2:.3f})" for nm, e2 in zip(short_imp_names, imp_rows["eta_squared"].values)],
+        fontsize=9.2, fontweight="bold",
+    )
+    ax6a.set_ylim(1.0, 6.25)
+    ax6a.set_yticks([1, 2, 3, 4, 5])
+    ax6a.set_ylabel("Mean Importance Rating (1–5 Likert ± SD)", fontsize=9.2, fontweight="bold")
+    ax6a.set_title("(a) Perception Factor Importance Ratings Across Jeddah Corridors with Corridor PPSQ Benchmarks (N = 120)", fontsize=10.5, fontweight="bold", pad=10)
+    ax6a.legend(loc="upper center", ncol=4, fontsize=8.0, frameon=True, edgecolor="black")
+    ax6a.grid(axis="y", color="#E0E0E0", linestyle="-", linewidth=0.7)
+    ax6a.spines["top"].set_visible(False)
+    ax6a.spines["right"].set_visible(False)
+
+    # Panel (b): Active Frontage Typology Appeal by Corridor (bottom left)
+    ax6b = fig.add_subplot(gs6[1, 0])
+    app_order = ["appeal_shops", "appeal_gardens", "appeal_art", "appeal_playgrounds", "appeal_other"]
+    app_rows = df_items[df_items["item_col"].isin(app_order)].copy()
+    app_rows["ord"] = app_rows["item_col"].map({k: i for i, k in enumerate(app_order)})
+    app_rows = app_rows.sort_values("ord")
+
+    y_b = np.arange(len(app_rows))
+    h_b = 0.19
+    for j, corr in enumerate(corridor_keys):
+        means = app_rows[f"{corr}_mean"].values
+        sds = app_rows[f"{corr}_sd"].values
+        ax6b.barh(
+            y_b + (j - 1.5) * h_b, means, height=h_b, color=GRAYS[j], edgecolor="black",
+            linewidth=0.8, hatch=HATCHES[j], xerr=sds, capsize=2.5,
+            error_kw=dict(elinewidth=0.8, ecolor="black"),
+        )
+
+    ax6b.axvline(4.0, color="#666666", linestyle="--", linewidth=0.9)
+    ax6b.set_yticks(y_b)
+    short_app_names = [
+        "Shops & Outdoor\nSeating",
+        "Community\nGardens",
+        "Public Art\nDisplays",
+        "Playgrounds &\nRec.",
+        "Other Frontage\nTypes",
+    ]
+    ax6b.set_yticklabels(
+        [f"{nm} (η²={e2:.3f})" for nm, e2 in zip(short_app_names, app_rows["eta_squared"].values)],
+        fontsize=8.2, fontweight="bold",
+    )
+    ax6b.invert_yaxis()
+    ax6b.set_xlim(1.0, 5.65)
+    ax6b.set_xlabel("Mean Appeal Rating (1–5 Likert ± SD)", fontsize=8.8, fontweight="bold")
+    ax6b.set_title("(b) Active Frontage Typology Appeal by Corridor", fontsize=10.0, fontweight="bold", pad=8)
+    ax6b.grid(axis="x", color="#E0E0E0", linestyle="-", linewidth=0.7)
+    ax6b.spines["top"].set_visible(False)
+    ax6b.spines["right"].set_visible(False)
+
+    # Panel (c): Qualitative Improvement Themes by Corridor (bottom right; exact n = 101 multi-theme coded counts)
+    ax6c = fig.add_subplot(gs6[1, 1])
+    theme_labels = [
+        "Maintenance, Cleanliness\n& Lighting",
+        "Pedestrian Continuity,\nAccess & Traffic Calming",
+        "Activity Mix, Events\n& Pop-Ups",
+        "Cultural Identity, Art\n& Facade Harmony",
+        "Microclimatic Comfort,\nShade & Greenery",
+        "Seating, Plazas\n& Street Furniture",
+    ]
+    theme_matrix = np.array(
+        [
+            [8, 9, 7, 8],   # n = 32 (31.7%)
+            [5, 4, 10, 7],  # n = 26 (25.7%)
+            [4, 8, 7, 7],   # n = 26 (25.7%)
+            [7, 4, 6, 4],   # n = 21 (20.8%)
+            [4, 4, 3, 4],   # n = 15 (14.9%)
+            [2, 3, 3, 3],   # n = 11 (10.9%)
+        ]
+    )
+    y_c = np.arange(len(theme_labels))
+    left = np.zeros(len(theme_labels))
+    for j in range(4):
+        ax6c.barh(
+            y_c, theme_matrix[:, j], left=left, height=0.58,
+            color=GRAYS[j], edgecolor="black", linewidth=0.8, hatch=HATCHES[j],
+        )
+        left += theme_matrix[:, j]
+
+    for i, tot in enumerate(theme_matrix.sum(axis=1)):
+        pct = 100.0 * tot / 101.0
+        ax6c.text(tot + 0.6, i, f"n={tot} ({pct:.1f}%)", va="center", ha="left", fontsize=8.0, fontweight="bold")
+
+    ax6c.set_yticks(y_c)
+    ax6c.set_yticklabels(theme_labels, fontsize=8.0, fontweight="bold")
+    ax6c.invert_yaxis()
+    ax6c.set_xlim(0, 42)
+    ax6c.set_xlabel("Frequency Among Substantive Suggestions (n = 101; multi-theme coded)", fontsize=8.4, fontweight="bold")
+    ax6c.set_title("(c) Qualitative Improvement Themes by Corridor", fontsize=10.0, fontweight="bold", pad=8)
+    ax6c.grid(axis="x", color="#E0E0E0", linestyle="-", linewidth=0.7)
+    ax6c.spines["top"].set_visible(False)
+    ax6c.spines["right"].set_visible(False)
+
+    fig.suptitle(
+        "Granular Psychometric Evaluation: Perception Factors, Frontage Typology Appeal, and User Improvement Themes (N = 120)",
+        fontsize=11.6, fontweight="bold", y=0.975,
+    )
+    plt.savefig(OUT_DIR / "Figure_6.png", dpi=300, bbox_inches="tight")
+    plt.close()
+
     print("=== 03_generate_all_figures.py COMPLETED ===")
-    print("Saved 4 publication-ready 300 DPI figures to outputs_verification/.")
+    print("Saved 6 publication-ready 300 DPI figures (including Figure_1.png and Figure_6.png) to outputs_verification/.")
 
 
 if __name__ == "__main__":
