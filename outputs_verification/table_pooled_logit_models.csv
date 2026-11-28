@@ -1,0 +1,11 @@
+model,term,odds_ratio,ci95_lo,ci95_hi,pseudo_R2,p_exploratory
+Pooled Logit (Vibrancy),Intercept,0.04,0.0,0.51,0.109,0.0134
+Pooled Logit (Vibrancy),appeal_mean,1.05,0.61,1.81,0.109,0.8539
+Pooled Logit (Vibrancy),imp_mean,2.01,1.17,3.45,0.109,0.0113
+Pooled Logit (Vibrancy),familiar_yes,2.77,1.2,6.4,0.109,0.0168
+Pooled Logit (Vibrancy),visit_score,1.06,0.78,1.44,0.109,0.6971
+Pooled Logit (Longer Stay),Intercept,0.06,0.01,0.75,0.079,0.0285
+Pooled Logit (Longer Stay),appeal_mean,1.37,0.79,2.37,0.079,0.2585
+Pooled Logit (Longer Stay),imp_mean,1.79,1.05,3.06,0.079,0.0318
+Pooled Logit (Longer Stay),familiar_yes,1.59,0.67,3.73,0.079,0.2898
+Pooled Logit (Longer Stay),visit_score,0.94,0.69,1.29,0.079,0.7068

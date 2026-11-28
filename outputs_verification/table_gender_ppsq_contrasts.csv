@@ -1,0 +1,5 @@
+corridor,n_female,n_male,ppsq_female,ppsq_male,diff_female_minus_male,hedges_g,welch_t,p_exploratory
+Al-Balad,14,16,0.625,0.438,0.188,0.78,-2.27,0.0324
+Palestine Promenade,23,7,0.641,0.679,-0.037,-0.2,0.46,0.6552
+Al-Tahlia Street,20,10,0.263,0.45,-0.188,-0.85,2.04,0.0609
+Al-Zahra'a Street,23,7,0.413,0.321,0.092,0.4,-1.06,0.3099

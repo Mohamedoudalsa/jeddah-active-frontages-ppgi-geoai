@@ -1,0 +1,9 @@
+model,term,estimate,ci95_lo,ci95_hi,R2,adj_R2,p_exploratory
+Pooled OLS (PPSQ),Intercept,0.07,-0.218,0.357,0.271,0.226,0.6323
+Pooled OLS (PPSQ),"C(corridor, Treatment(reference='Al-Tahlia Street'))[T.Al-Balad]",0.194,0.075,0.313,0.271,0.226,0.0016
+Pooled OLS (PPSQ),"C(corridor, Treatment(reference='Al-Tahlia Street'))[T.Al-Zahra'a Street]",0.084,-0.033,0.201,0.271,0.226,0.1556
+Pooled OLS (PPSQ),"C(corridor, Treatment(reference='Al-Tahlia Street'))[T.Palestine Promenade]",0.337,0.221,0.452,0.271,0.226,0.0
+Pooled OLS (PPSQ),appeal_mean,0.019,-0.039,0.076,0.271,0.226,0.515
+Pooled OLS (PPSQ),imp_mean,0.038,-0.02,0.095,0.271,0.226,0.1938
+Pooled OLS (PPSQ),visit_score,0.002,-0.029,0.034,0.271,0.226,0.8773
+Pooled OLS (PPSQ),is_female,0.021,-0.069,0.111,0.271,0.226,0.6479

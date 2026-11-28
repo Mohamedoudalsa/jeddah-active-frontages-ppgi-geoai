@@ -1,0 +1,7 @@
+group1,group2,meandiff,p-adj,lower,upper,reject
+Al-Balad,Al-Tahlia Street,-0.2,0.0038,-0.3495,-0.0505,True
+Al-Balad,Al-Zahra'a Street,-0.1333,0.0983,-0.2828,0.0162,False
+Al-Balad,Palestine Promenade,0.125,0.135,-0.0245,0.2745,False
+Al-Tahlia Street,Al-Zahra'a Street,0.0667,0.6516,-0.0828,0.2162,False
+Al-Tahlia Street,Palestine Promenade,0.325,0.0,0.1755,0.4745,True
+Al-Zahra'a Street,Palestine Promenade,0.2583,0.0001,0.1088,0.4078,True

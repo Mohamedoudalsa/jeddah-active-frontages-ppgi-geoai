@@ -1,0 +1,10 @@
+item_col,item_label,overall_mean,overall_sd,overall_topbox_pct,eta_squared,epsilon_squared,anova_F,anova_p,kruskal_H,kruskal_p,Al-Balad_mean,Al-Balad_sd,Al-Balad_topbox_pct,Palestine Promenade_mean,Palestine Promenade_sd,Palestine Promenade_topbox_pct,Al-Tahlia Street_mean,Al-Tahlia Street_sd,Al-Tahlia Street_topbox_pct,Al-Zahra'a Street_mean,Al-Zahra'a Street_sd,Al-Zahra'a Street_topbox_pct
+imp_safety,Safety Importance,4.22,1.13,80.0,0.145,0.134,6.54,0.0004,18.5,0.0003,4.83,0.38,100.0,3.8,1.4,70.0,4.4,0.97,80.0,3.83,1.21,70.0
+imp_accessibility,Accessibility Importance,4.28,1.05,79.2,0.117,0.107,5.12,0.0023,15.42,0.0015,4.73,0.52,96.7,4.03,1.27,70.0,4.5,0.94,83.3,3.83,1.12,66.7
+imp_cleanliness,Cleanliness Importance,3.93,1.19,67.5,0.048,0.018,1.97,0.1229,5.13,0.1623,4.33,0.96,86.7,3.6,1.33,53.3,3.9,1.24,63.3,3.9,1.16,66.7
+imp_aesthetics,Aesthetics Importance,3.92,1.12,65.8,0.042,0.011,1.67,0.1762,4.25,0.2353,4.17,1.02,80.0,4.13,0.97,73.3,3.67,1.3,53.3,3.73,1.11,56.7
+appeal_shops,Appeal: Shops & Outdoor Seating,4.2,0.97,75.8,0.062,0.038,2.54,0.0595,7.42,0.0595,4.4,0.81,80.0,4.03,0.96,70.0,4.47,0.86,83.3,3.9,1.12,70.0
+appeal_gardens,Appeal: Community Gardens,3.88,1.17,65.0,0.031,0.007,1.25,0.2964,3.78,0.2859,4.0,1.29,73.3,3.77,1.22,56.7,4.13,0.94,76.7,3.6,1.19,53.3
+appeal_art,Appeal: Public Art Displays,3.82,1.15,64.2,0.066,0.041,2.73,0.0474,7.79,0.0506,3.67,1.35,60.0,3.67,1.06,56.7,4.33,0.84,83.3,3.63,1.19,56.7
+appeal_playgrounds,Appeal: Playgrounds & Rec.,3.77,1.11,58.3,0.02,-0.011,0.78,0.5048,1.69,0.6389,3.5,1.31,46.7,3.83,1.12,60.0,3.9,1.09,56.7,3.83,0.91,70.0
+appeal_other,Appeal: Other Frontage Types,3.52,1.04,50.8,0.022,-0.002,0.88,0.4536,2.79,0.4254,3.5,1.2,56.7,3.73,0.94,60.0,3.57,0.97,50.0,3.3,1.06,36.7

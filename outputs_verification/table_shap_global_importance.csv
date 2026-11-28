@@ -1,0 +1,5 @@
+feature_col,feature_label,mean_abs_shap,share_pct
+PWI_walkability_ratio,Pedestrian Walkability (PWI),0.03593125,63.127264741407714
+barrier_pixel_ratio,Physical Barriers (B),0.01426875,25.06862852750632
+GVI_green_view_index,Green View Index (GVI),0.0057,10.014274733721317
+VTI_facade_transparency,Visual Transparency (VTI),0.00101875,1.7898319973646648

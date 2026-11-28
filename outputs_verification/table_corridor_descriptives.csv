@@ -1,0 +1,5 @@
+corridor,n,age_mode,age_midpoint_mean,age_midpoint_sd,visit_mean,visit_median,visit_sd,female_pct,satisfied_pct,dissatisfied_pct,sat_mean,sat_sd,PPSQ_mean,PPSQ_sd,PPSQ_ci95_lo,PPSQ_ci95_hi,familiar_yes_pct,walkways_crucial_pct,landscaping_crucial_pct,seating_crucial_pct,shade_crucial_pct,stay_longer_pct,changed_route_pct
+Al-Balad,30,26–35,34.0,9.9,3.23,3.5,1.45,46.7,33.3,23.3,3.1,0.99,0.525,0.249,0.432,0.618,63.3,93.3,83.3,53.3,76.7,83.3,73.3
+Palestine Promenade,30,18–25,32.2,13.4,3.3,3.0,1.24,76.7,53.3,3.3,3.6,0.72,0.65,0.181,0.582,0.718,40.0,76.7,46.7,63.3,46.7,70.0,76.7
+Al-Tahlia Street,30,36–45,37.6,9.0,3.27,3.0,1.36,66.7,10.0,60.0,2.3,0.92,0.325,0.229,0.24,0.41,33.3,96.7,70.0,63.3,43.3,60.0,56.7
+Al-Zahra'a Street,30,18–25,30.1,9.6,3.07,3.0,1.14,76.7,10.0,46.7,2.57,0.9,0.392,0.224,0.308,0.475,23.3,66.7,63.3,66.7,43.3,56.7,60.0

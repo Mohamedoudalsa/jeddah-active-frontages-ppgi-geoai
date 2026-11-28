@@ -1,0 +1,5 @@
+corridor,building_footprint_pct,street_network_pct,open_setback_pct,lat,lon,area_km2,radius_m,walk_density_km_km2,intersection_density_km2,active_poi_count,sample_n
+Al-Balad,53.44,8.33,38.23,21.4858,39.1865,0.7854,500,27.35,309.4,49,30
+Palestine Promenade,33.19,3.79,63.03,21.5225,39.1565,0.7854,500,28.22,280.11,26,30
+Al-Tahlia Street,27.68,7.43,64.89,21.5522,39.1585,0.7854,500,17.14,120.96,17,30
+Al-Zahra'a Street,29.34,2.21,68.45,21.5825,39.1415,0.7854,500,23.85,239.37,59,30
